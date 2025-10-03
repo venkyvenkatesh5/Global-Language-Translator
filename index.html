@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Translator Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-language"></i>Venky's Language Transalater</h1>
+            <p>Translate text between 90+ languages</p>
+        </div>
+
+        <div class="translator-container">
+            <div class="text-input-area">
+                <div class="input-section">
+                    <div class="language-selector">
+                        <select id="from-language" class="language-dropdown">
+                            <option value="auto">Auto Detect</option>
+                            <!-- Languages will be populated by JavaScript -->
+                        </select>
+                        <button class="swap-btn" id="swap-languages">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                    </div>
+                    <div class="text-box-container">
+                        <textarea id="input-text" placeholder="Enter text to translate..." rows="6"></textarea>
+                        <div class="text-actions">
+                            <button class="action-btn" id="clear-input" title="Clear text">
+                                <i class="fas fa-eraser"></i>
+                            </button>
+                            <button class="action-btn" id="speak-input" title="Speak text">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <button class="action-btn" id="copy-input" title="Copy text">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <span class="char-count">0 characters</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="output-section">
+                    <div class="language-selector">
+                        <select id="to-language" class="language-dropdown">
+                            <!-- Languages will be populated by JavaScript -->
+                        </select>
+                        <button class="translate-btn" id="translate-btn">
+                            <i class="fas fa-arrow-right"></i> Translate
+                        </button>
+                    </div>
+                    <div class="text-box-container">
+                        <textarea id="output-text" placeholder="Translation will appear here..." rows="6" readonly></textarea>
+                        <div class="text-actions">
+                            <button class="action-btn" id="speak-output" title="Speak translation">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <button class="action-btn" id="copy-output" title="Copy translation">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <div class="translation-info">
+                                <span id="translation-time"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Fast Translation</h3>
+                        <p>Instant translation using advanced AI</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-globe"></i>
+                        <h3>90+ Languages</h3>
+                        <p>Support for major world languages</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-volume-up"></i>
+                        <h3>Text-to-Speech</h3>
+                        <p>Listen to your translations</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Responsive</h3>
+                        <p>Works on all devices</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="recent-translations">
+            <h3>Recent Translations</h3>
+            <div id="history-list" class="history-list">
+                <!-- Translation history will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Translating...</p>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
